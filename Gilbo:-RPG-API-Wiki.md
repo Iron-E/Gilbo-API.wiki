@@ -7,6 +7,8 @@ Gilbo is an object-oriented interface for games written in Python 3.6. Gilbo all
 
 It allows for creation of basic locations, and movement throughout them by players and entities. Quests can also be created, and they have multiple stages that can be used in tandem with locations, NPCs, and events to determine the state of the world around you. 
 
+All classes use dictionaries to store variables, but properties allow you to access them more easily.
+
 Gilbo also has a basic save/load system, which makes it easy for developers who aren't sure how to program one. 
 
 Finally, there are several debug features that help developers keep track of what they have created. The object tracker can list all items that exist in the program, as well as search for specific types of objects and pass them to functions.
