@@ -105,5 +105,15 @@ vendor.coin = 5
 > will remove 5 currency from the vendor.
 
 ## Battler
+The battler is the first entity class down the line that has combat capabilities. 
+```
+class battler(vendor):
+    def __init__(self, name, location, x, y, inv, coin, stats):
+        super().__init__(name, location, x, y, inv, coin)
+        self.entity_dict['stats'] = stats
+```
+The new object that allows the battler to take part in combat is `stats`, which is a list of attributes for a character (more on that in [Section 3](https://github.com/ajzett/Gilbo-API/wiki/Intro-to-Stats)). However, when instantiating a battler, because you must use `battler_collection` as its inventory, or else it will throw exceptions.
+
+The battler has two properties. `battler.stats` will return the stat object you specified during the instantiation, and `battler.attacks` will return a list of attacks linked to the battler's equipped weapon (more on this in [Section 4](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Inventories)).
 
 ## Player
