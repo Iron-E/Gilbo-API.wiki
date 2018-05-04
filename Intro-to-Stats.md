@@ -23,16 +23,16 @@ Additionally, `battler_stats` has properties for each of these fields:
 - `battler_stats.power` returns the power value specified during initialization.
 
 ## The Use of Stats
-Health is used to determine whether or not the player is alive in combat.
+**Health** is used to determine whether or not the player is alive in combat.
 
-Strength is used in calculating damage during combat.
+**Strength** is used in calculating damage during combat.
 
-Armor is used in calculating defense in combat.
+**Armor** is used in calculating defense in combat.
 
-Agility determines two things:
+**Agility** determines two things:
 1. Critical hit rate
 2. Chance to dodge
 
-Power determines how many turns an entity has in combat.
+**Power** determines how many turns an entity has in combat.
 
 There will be more on individual stat use during combat in [Section 10](https://github.com/ajzett/Gilbo-API/wiki/Combat).
