@@ -1,6 +1,6 @@
 # Index
 #### 1. [Introduction](https://github.com/ajzett/Gilbo-API/wiki)
-#### 2. [Entities: Types & Differences](https://github.com/ajzett/Gilbo-API/wiki/Creating-Entities)
+#### 2. [Entities: Types & Differences](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Entities)
 #### 3. [Stats: Introduction]()
 #### 4. [Inventories: Types & Differences]()
 #### 5. [Items: Types & Differences]()
