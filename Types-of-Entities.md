@@ -117,3 +117,10 @@ The new object that allows the battler to take part in combat is `stats`, which 
 The battler has two properties. `battler.stats` will return the stat object you specified during the instantiation, and `battler.attacks` will return a list of attacks linked to the battler's equipped weapon (more on this in [Section 4](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Inventories)).
 
 ## Player
+The only difference between `player(battler)` and `battler(vendor)` is an event handler, which sends the player's location to `location_manager`. This is for the purpose of identifying the player on the map, which will be covered further in [Section 7](https://github.com/ajzett/Gilbo-API/wiki/Using-the-location_manager). The handler looks like this:
+```
+def sub_chk_pos(self, sender, **kwargs):
+        sender.player_pos = self.location
+```
+> #### Multiple Players
+> There should only ever be **one** `player(battler)` object in your code. Any more than that, and there may be unforeseen errors. 
