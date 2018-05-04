@@ -70,7 +70,7 @@ class vendor(entity):
         self.entity_dict['inventory'] = inv
         self.entity_dict['currency'] = coin
 ``` 
-`vendor(entity)` contains two knew objects which will be present for all other entities: an inventory (see [Section 4](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Inventories)) and money (noted here as "coin", and then "currency"). Coin is used to exchange goods (more on that in [Section 5](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Items)).
+`vendor(entity)` contains two new objects which will be present for all other entities: an inventory (see [Section 4](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Inventories)) and money (noted here as "coin", and then "currency"). Coin is used to exchange goods (more on that in [Section 5](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Items)).
 
 `vendor(entity)` has three properties: two getters, and one setter.
 
