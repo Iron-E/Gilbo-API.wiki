@@ -11,7 +11,7 @@ class entity(ABC):
 All entities require a name, location (more on that later), and an X/Y coordinate within that location. 
 
 > #### Coordinates in Gilbo
-> Although python uses example_matrix[Y, X] to index values, all of the methods in Gilbo have been written to allow example_matrix[X, Y], to make it easier on the brain.
+> Although python uses example_matrix[Y, X] to index values, all of the methods in Gilbo have been written to allow example_matrix[X, Y], in order to make it easier on the brain.
 
 From there, you can call the name of a character with `entity.name`, and set it with using that property. The only other property for _all_ entities is `entity.location`, which will return a list comprised of the location and coordinates that the player. 
 
