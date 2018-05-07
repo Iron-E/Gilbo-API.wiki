@@ -1,1 +1,1 @@
-[Next →](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Entities)
+### [Readme](https://github.com/ajzett/Gilbo-API/blob/master/README.md) | [License](https://github.com/ajzett/Gilbo-API/blob/master/LICENSE.md) (2018 - )
