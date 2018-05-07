@@ -14,3 +14,5 @@ The basic item doesn't have much in the way of function, but it serves as the ba
 Along with that, the `item_dict` contains a `type` entry, where the type of object is marked. This is used to determine whether or not the object should be equipped, and what items need to be unequipped if so. This field is what needs to be changed when creating new item classes, especially when creating new `equippable(item)` classes. More on that later.
 
 The basic `item` class has four properties: `type`, `value`, `name`, and `dscrpt`, which return the values provided during initialization.
+
+## Equippable Items
