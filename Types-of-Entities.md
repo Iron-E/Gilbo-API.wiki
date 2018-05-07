@@ -90,6 +90,8 @@ class battler(vendor):
 ```
 The new object that allows the battler to take part in combat is `stats`, which is a list of attributes for a character (more on that in [Section 3](https://github.com/ajzett/Gilbo-API/wiki/Intro-to-Stats)). However, when instantiating a battler, because you must use `battler_collection` as its inventory, or else it will throw exceptions.
 
+The class also has a method to handle the `pub_stat_change()` event. It simply allows the class to update its stats if the collection's equipped list is updated.
+
 The battler has two properties. `battler.stats` will return the stat object you specified during the instantiation, and `battler.attacks` will return a list of attacks linked to the battler's equipped weapon (more on this in [Section 4](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Inventories)).
 
 ## Player
