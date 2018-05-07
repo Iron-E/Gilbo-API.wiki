@@ -19,7 +19,7 @@ class item_collection(ABC):
 
 `item_collection(ABC)` has two methods and three properties.
 ```
-def add_item(self, itm, amnt=1):
+def add_item(self, itm, amnt=Enumerators.items_to_modify):
         for i in range(amnt):
             self.items.append(itm)
 ```
