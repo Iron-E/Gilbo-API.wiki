@@ -142,3 +142,20 @@ This function takes two arguments: `itm` and `movee`. `itm` works as it does in 
 This function is intended to be used for looting. The reason `vendor_collection.swap_item()` isn't used is because you don't require currency to loot an enemy.
 
 ## Player Collection 
+`player_collection(battler_collection, vendor_collection)` inherits from both `vendor_collection(item_collection)` and `battler_collection(item_collection)`, giving it the methods and properties from both. 
+```
+class player_collection(battler_collection, vendor_collection):
+    def __init__(self, coin, items, equipped=list()):
+        super().__init__(coin, items, equipped)
+```
+It takes the same arguments as `battler_collection(item_collection)`. 
+
+The only addition to these classes is one line in `add_item()`.
+```
+def add_item(self, itm, amnt=Enumerators.items_to_modify):
+        for i in range(amnt):
+            self.items.append(itm)
+
+        pub_item_obtained.send(sender=self, itms=self.items)
+```
+`pub_item_obtained.send()` is intended for use with quests, in order to advance them to different stages. However, it could be used with maps as well. 
