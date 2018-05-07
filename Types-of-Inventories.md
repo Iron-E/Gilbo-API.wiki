@@ -29,19 +29,19 @@ The setter is for `coin`:
 ```
 @coin.setter
     def coin(self, value):
-        self.entity_dict['currency'] += value
+        self.collect_dict['currency'] += value
 ```
 For example, to add 5 to the vendor's currency amount, one would type:
 ```
-vendor.coin = 5
+> item_collection.coin = 5
 ```
 
 > #### Subtracting Money
 > The easiest way to subtract money is to just set the number to be negative. The line,
 > ```
-> vendor.coin = -5
+> item_collection.coin = -5
 > ```
-> will remove 5 currency from the vendor.
+> will remove 5 currency from the collection.
 
 ## Vendor Collection
 
