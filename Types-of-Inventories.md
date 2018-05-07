@@ -33,7 +33,7 @@ The setter is for `coin`:
 ```
 For example, to add 5 to the vendor's currency amount, one would type:
 ```
-> item_collection.coin = 5
+item_collection.coin = 5
 ```
 
 > #### Subtracting Money
