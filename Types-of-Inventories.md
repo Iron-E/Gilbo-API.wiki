@@ -91,6 +91,54 @@ class battler_collection(item_collection):
 ```
 `battler_collection(item_collection)` takes the same arguments as `item_collection(ABC)`. 
 
-However, buried in the __init__() is a small method that builds the stats 
+However, buried in the __init__() is a small method that builds the stats of all entities the class is attached to.
+```
+if len(self.equipped) > 0:
+            self.update_stats(self.item_stats)
+```
+This doesn't have to be touched, and will work in the background upon initialization.
+
+This class has many methods and properties, which will let it work in battle. 
+```
+@property
+def item_stats(self):
+        temp = [0, 0, 0, 0, 0]
+        for i in range(len(self.equipped)):
+            temp = [temp[j] + self.equipped[i].stat_changes[j] for j in range(len(temp))]
+
+        return temp
+```
+This property builds the stat changes for all equipped items. This is used to update stats.
+
+```
+def update_stats(self, stat_list):
+        pub_stat_change.send(sender=self, changes=self.item_stats)
+```
+This function publishes an event to update the stats of any entity that the collection is attached to.
+
+```
+def equip(self, itm):
+        try:
+            if itm in self.items:
+                for i in range(len(self.equipped)):
+                    if itm.__class__ == self.equipped[i].__class__:
+                        del self.equipped[i]
+
+            self.equipped.append(itm)
+            self.update_stats(self.item_stats)
+
+        except AttributeError:
+            print(self.collect_dict['Errors'])
+```
+`battler_collection.equip()` takes one argument, `itm`, which is where you define what item (that exists in your collection) you want to equip. It then checks if you already have an item of that type equipped, and if so, it unequips that item. After that, it updates your stats.
+
+```
+def move_item(self, itm, movee):
+        if self.rem_item(itm) is True:
+            movee.collection.add_item(itm)
+```
+This function takes two arguments: `itm` and `movee`. `itm` works as it does in `battler_collection.equip`, and `movee` is the variable used to define what entity you would like to move the object to.
+
+This function is intended to be used for looting. The reason `vendor_collection.swap_item()` isn't used is because you don't require currency to loot an enemy.
 
 ## Player Collection 
