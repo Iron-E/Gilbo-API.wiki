@@ -11,6 +11,12 @@ class item_collection(ABC):
 ```
 `item_collection(ABC)` is an abstract class. It takes two arguments, `coin`, which is the amount of currency present, and `items`, which is a `list()` of items that are in the collection. However, none are required to initialize a collection. 
 
+> #### Infinite Coin
+> You can set `coin` to `Enumerators.infinite_coin` in order to skip checks to see if a collection possesses enough money to make a transaction. This is useful for vendors, where you may want them to be able to trade whether or not they have enough money. Example (although the class wouldn't initialize, because it's abstract):
+> ```
+> test = item_collection(Enumerators.infinite_coin)
+> ```
+
 `item_collection(ABC)` has two methods and three properties.
 ```
 def add_item(self, itm, amnt=1):
@@ -29,7 +35,8 @@ The setter is for `coin`:
 ```
 @coin.setter
     def coin(self, value):
-        self.collect_dict['currency'] += value
+        if self.coin != Enumerators.infinite_coin:
+            self.collect_dict['currency'] += value
 ```
 For example, to add 5 to the vendor's currency amount, one would type:
 ```
@@ -44,6 +51,32 @@ item_collection.coin = 5
 > will remove 5 currency from the collection.
 
 ## Vendor Collection
+```
+class vendor_collection(item_collection):
+    def __init__(self, coin, items=list()):
+        super().__init__(coin, items)
+        self.Error_No_Exist = "That item doesn't exist in this inventory."
+```
+`vendor_collection(item_collection).__init__()` is exactly the same as `item_collection(ABC).__init__`, except for the addition of one error message: `vendor_collection(item_collection).Error_No_Exist`. If you want the message to say something else, edit the text that `Error_No_Exist` is set to be equal to.
+
+Other than the `__init__()`, the vendor_collection contains one method important for vendors: `swap_item()`. This method defines how to trade an item with another entity for `coin`.
+```
+def swap_item(self, swapee, itm, count=Enumerators.items_to_modify):
+        if itm in self.items:
+            for i in range(count):
+                if swapee.collection.coin >= (itm.value * count):
+                    # Swap items
+                    swapee.collection.add_item(itm)
+                    self.rem_item(itm)
+                    # Swap coin
+                    swapee.collection.coin = (itm.value * -1)
+                    self.coin = itm.value
+                else:
+                    print(swapee.name + " ran out of money.")
+        else:
+            print(self.Error_No_Exist)
+```
+The three arguments of the method are `swapee`, `itm`, and `count`. `swapee` asks for the entity you would like to swap with, `itm` asks for the itm you want to trade, and `count` asks for the amount of the item. If the entity you are trying to trade with does not have enough money, the trade will not occur.
 
 ## Battler Collection
 
