@@ -5,12 +5,13 @@ For creation and types of items, see [Section 5](https://github.com/ajzett/Gilbo
 ## Basic Collection
 ```
 class item_collection(ABC):
-    def __init__(self, items=list()):
+    def __init__(self, coin, items=list()):
         self.collect_dict = {'collection': items}
-```
-`item_collection(ABC)` is an abstract class. It takes one argument, `items`, which is a `list()` of items that are in the collection. However, none are required to initialize a collection. 
 
-`item_collection(ABC)` has two methods and one property.
+```
+`item_collection(ABC)` is an abstract class. It takes two arguments, `coin`, which is the amount of currency present, and `items`, which is a `list()` of items that are in the collection. However, none are required to initialize a collection. 
+
+`item_collection(ABC)` has two methods and three properties.
 ```
 def add_item(self, itm, amnt=1):
         for i in range(amnt):
@@ -20,7 +21,27 @@ The two arguments for `item_collection.add_item()` are `itm`, and `amnt`. `itm` 
 
 `item_collection.rem_item()` has identical syntax, except it removes items from an inventory, instead of adding them.
 
-Finally, `item_collection.items` will return the list of items in the collection class.
+`item_collection.items` will return the list of items in the collection class.
+
+`item_collection.coin` returns the amount of currency the inventory possesses. 
+
+The setter is for `coin`:
+```
+@coin.setter
+    def coin(self, value):
+        self.entity_dict['currency'] += value
+```
+For example, to add 5 to the vendor's currency amount, one would type:
+```
+vendor.coin = 5
+```
+
+> #### Subtracting Money
+> The easiest way to subtract money is to just set the number to be negative. The line,
+> ```
+> vendor.coin = -5
+> ```
+> will remove 5 currency from the vendor.
 
 ## Vendor Collection
 
