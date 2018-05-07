@@ -2,6 +2,7 @@ The inventory class `item_collection(ABC)` and its subclasses are what we will u
 
 For creation and types of items, see [Section 5](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Items).
 
+## Basic Collection
 ```
 class item_collection(ABC):
     def __init__(self, items=list()):
@@ -20,3 +21,9 @@ The two arguments for `item_collection.add_item()` are `itm`, and `amnt`. `itm` 
 `item_collection.rem_item()` has identical syntax, except it removes items from an inventory, instead of adding them.
 
 Finally, `item_collection.items` will return the list of items in the collection class.
+
+## Vendor Collection
+
+## Battler Collection
+
+## Player Collection 
