@@ -78,6 +78,7 @@ class vendor(entity):
     def collection(self):
         return self.entity_dict['inventory']
 ```
+This allows you to easily perform functions on a specific entity's inventory without having to remember whose inventory is whose, just the name of the entity you want to manipulate.
 
 ## Battler
 The battler is the first entity class down the line that has combat capabilities. 
