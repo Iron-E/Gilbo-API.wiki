@@ -72,44 +72,19 @@ class vendor(entity):
 ``` 
 `vendor(entity)` contains two new objects which will be present for all other entities: an inventory (see [Section 4](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Inventories)) and money (noted here as "coin", and then "currency"). Coin is used to exchange goods (more on that in [Section 5](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Items)).
 
-`vendor(entity)` has three properties: two getters, and one setter.
-
-The two getters are:
+`vendor(entity)` has one property:
 ```
-@property
-    def coin(self):
-        return self.entity_dict['currency']
-
 @property
     def collection(self):
         return self.entity_dict['inventory']
 ```
-So, `vendor.coin` will return how much money the particular vendor you specify has, and `vendor.collection` will return the vendor's inventory object. This allows you to easily perform functions on a specific entity's inventory without having to remember whose inventory is whose, just the name of the entity you want to manipulate.
-
-The setter is for `coin`:
-```
-@coin.setter
-    def coin(self, value):
-        self.entity_dict['currency'] += value
-```
-For example, to add 5 to the vendor's currency amount, one would type:
-```
-vendor.coin = 5
-```
-
-> #### Subtracting Money
-> The easiest way to subtract money is to just set the number to be negative. The line,
-> ```
-> vendor.coin = -5
-> ```
-> will remove 5 currency from the vendor.
 
 ## Battler
 The battler is the first entity class down the line that has combat capabilities. 
 ```
 class battler(vendor):
-    def __init__(self, name, location, x, y, inv, coin, stats):
-        super().__init__(name, location, x, y, inv, coin)
+    def __init__(self, name, location, x, y, inv, stats):
+        super().__init__(name, location, x, y, inv)
         self.entity_dict['stats'] = stats
 ```
 The new object that allows the battler to take part in combat is `stats`, which is a list of attributes for a character (more on that in [Section 3](https://github.com/ajzett/Gilbo-API/wiki/Intro-to-Stats)). However, when instantiating a battler, because you must use `battler_collection` as its inventory, or else it will throw exceptions.
