@@ -4,8 +4,7 @@ Unlike the many classes that inherit `entity(ABC)`, there is only one class for 
 ```
 class battler_stats:
     def __init__(self, hp, stren, armr, agil, pwr):
-        self.stat_dict = {}
-        self.stat_dict['hp'] = hp
+        self.stat_dict = {'hp': hp}
         self.stat_dict['max_hp'] = hp
         self.stat_dict['strength'] = stren
         self.stat_dict['armor'] = armr
