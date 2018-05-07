@@ -55,7 +55,7 @@ item_collection.coin = 5
 class vendor_collection(item_collection):
     def __init__(self, coin, items=list()):
         super().__init__(coin, items)
-        self.Error_No_Exist = "That item doesn't exist in this inventory."
+        self.collect_dict['Error_No_Exist'] = "That item doesn't exist in this inventory."
 ```
 `vendor_collection(item_collection).__init__()` is exactly the same as `item_collection(ABC).__init__`, except for the addition of one error message: `vendor_collection(item_collection).Error_No_Exist`. If you want the message to say something else, edit the text that `Error_No_Exist` is set to be equal to.
 
@@ -74,10 +74,23 @@ def swap_item(self, swapee, itm, count=Enumerators.items_to_modify):
                 else:
                     print(swapee.name + " ran out of money.")
         else:
-            print(self.Error_No_Exist)
+            self.collect_dict['Error_No_Exist']
 ```
 The three arguments of the method are `swapee`, `itm`, and `count`. `swapee` asks for the entity you would like to swap with, `itm` asks for the itm you want to trade, and `count` asks for the amount of the item. If the entity you are trying to trade with does not have enough money, the trade will not occur.
 
+> #### Collections and Entities
+> Every entity type (that requires a collection) has a corresponding collection. For example, `vendor(entity)` has `vendor_collection(item_collection)`, and `battler(vendor)` has `battler_collection(vendor_collection)`. Make sure to pass the correct inventory to the correct entity type.
+
 ## Battler Collection
+```
+class battler_collection(item_collection):
+    def __init__(self, coin, items, equipped=list()):
+        super().__init__(coin, items)
+        self.collect_dict['on_entity'] = equipped
+        self.collect_dict['Errors'] = "Couldn't equip item."
+```
+`battler_collection(item_collection)` takes the same arguments as `item_collection(ABC)`. 
+
+However, buried in the __init__() is a small method that builds the stats 
 
 ## Player Collection 
