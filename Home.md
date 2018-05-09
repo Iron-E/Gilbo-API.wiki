@@ -31,4 +31,9 @@ To install the dependencies on Windows, enter:
 python -m pip install numpy dill
 ```
 
-> If you wish to simply move the `Gilbo.py` to your project folder, you will need to move `dispatch.py` with it, and install `colorama` using pip in order to use it.
+> #### Importing `Gilbo`
+> To import Gilbo, just add the project folder as a sub-directory to your project folder, and then put these lines of code to the top of your main project file:
+> ```
+> from sys import path
+> path.append('./Gilbo/')
+> ```
