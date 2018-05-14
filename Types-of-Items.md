@@ -30,12 +30,21 @@ These stats are the same as defined in [Section 3](https://github.com/ajzett/Gil
 
 `equippable.stat_changes` will return a list of the changes being made to stats while the item is equipped.
 
+> #### Locating stats
+> The class `stat_sheet` allows you to look through an instance of `equippable(item)`'s `stat_change` field. For example, `equippable.stat_changes[Stat_Sheet.health]` will return the health buff of an item.
+
 > #### Creativity
 > Potentially, one could create a subclass of `equippable(item)` and define a special effect for it, outside of just stat changes. 
 > The use of events would allow the entity object it is attached to to be updated to use this effect.
 
 ### Weapon
-
+```
+def __init__(self, name, dscrpt, val, dmg, linked_attacks, hp=0, stren=0, armr=0, agil=0, pwr=0):
+        super().__init__(name, dscrpt, val, hp, stren, armr, agil, pwr)
+        self.item_dict['type'] = Item_Types.weapon
+        self.item_dict['linked_attack_list'] = linked_attacks
+```
+The only difference between a `weapon(equippable)` and [CONTINUE HERE]
 
 ### Armor
 
