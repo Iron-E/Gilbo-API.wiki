@@ -55,5 +55,5 @@ From here, we can tell a few things. Firstly, that this is an array with two row
 
 We can also tell what tiles are where. We can tell (following [x, y]) that on tile [3, 0] there is grass. However, on tile [3, 1] there is a mountain. This will be used to draw the map with the `location_manager`.
 
-## The `location_manager`
+## The Location Manager
 [continue here]
