@@ -22,13 +22,16 @@ Gilbo depends on four libraries:
 
 Of these, two are included with Gilbo. The others must be installed manually with `pip`, which is included with the latest version of python. 
 
-To install the dependencies on OSX or Linux, enter:
+To quickly install the dependencies, navigate to the `Gilbo-API` folder, and then: 
+
+On OSX or Linux, enter
 ```
-python3.6 -m pip install numpy dill
+python3.6 -m pip install -r requirements.txt
 ```
-To install the dependencies on Windows, enter:
+
+On Windows, enter:
 ```
-python -m pip install numpy dill
+python -m pip install -r requirements.txt
 ```
 
 > #### Importing `Gilbo`
