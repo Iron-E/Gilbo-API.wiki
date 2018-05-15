@@ -1,5 +1,7 @@
 When making a game, managing locations and an entity's position throughout them is one of the more difficult things to do. Gilbo provides a solution to this issue, with the `location_manager` and `array_map` classes.
 
+The `location_manager` is covered in [Section 7](https://github.com/ajzett/Gilbo-API/wiki/Using-the-Location-Manager)
+
 ## The Array Map
 ```
 class array_map(ABC):
@@ -55,6 +57,3 @@ From here, we can tell a few things. Firstly, that this is an array with two row
 > | 1 |   |
 
 We can also tell what tiles are where. We can tell (following [x, y]) that on tile [3, 0] there is grass. However, on tile [3, 1] there is a mountain. This will be used to draw the map with the `location_manager`.
-
-## The Location Manager
-[continue here]
