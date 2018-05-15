@@ -11,10 +11,11 @@ class array_map(ABC):
 
 It has one property, `array_map.layout`, which you will use to set the layout of the map.
 
-Additionally, it has one method, `send_data()`, which is what you will use to write to the player depending on the tile they step on.
-
 > #### Tile Definitions
 > Graphical tiles have already been defined for you in the class `Tiles(IntEnum)`. This is what will be used in order to display maps with Unicode graphics. Without using this class, no graphics will be displayed.
+
+Additionally, it has one method, `send_data()`, which is what you will use to write to the player depending on the tile they step on.
+
 ***
 
 ### `array_map` Subclass Example
