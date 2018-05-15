@@ -44,10 +44,12 @@ def __init__(self, name, dscrpt, val, dmg, linked_attacks, hp=0, stren=0, armr=0
         self.item_dict['type'] = Item_Types.weapon
         self.item_dict['linked_attack_list'] = linked_attacks
 ```
-The only difference between a `weapon(equippable)` and [CONTINUE HERE]
+The only difference between a `weapon(equippable)` and `equippable(item)` is a list of attacks that a weapon has the capacity to use. These are used primarily in the `battle_manager`. 
+
+Attacks will be covered more in-depth in [Section 9](https://github.com/ajzett/Gilbo-API/wiki/Attacks-and-Ammo).
 
 ### Armor
-
+Armor is exactly the same as `equippable(item)`, except it exists to determine if there is something on the equipped list that should be unequipped. This was covered in [Section 4](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Inventories).
 
 > #### Creativity
 > It is possible to create a new class of item to allow the equipping of more gear. For example, to create a `shield` class, we might write the following:
