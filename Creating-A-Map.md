@@ -24,14 +24,26 @@ class test_matrix_map(G.array_map):
 
     def send_data(self, tile, plyr=False):
         clr_console()       
-        # if til == [0, 1]:
-        #     if plyr is True:
-        #         print('You walk forward, and see a massive tree. You step closer.')
-        #     return True
-        # elif til == [0, 2]:
-        #     if player is True:
-        #         print('A wide river halts your progress down this path.')
-        #     return False
-```
+        if til == [0, 1]:
+            if plyr is True:
+                print('You walk forward, and see a massive tree. You step closer.')
+            return True
+        elif til == [0, 2]:
+            if player is True:
+                print('A wide river halts your progress down this path.')
+            return False
 
-CONTINUE HERE
+test1 = test_matrix_map('example map')
+```
+This is an example of the creation of an `array_map` subclass, and its initialization. After this, the only thing left to do is to define its layout.
+```
+test1.layout = G.np.array([[G.Tiles.Grass, G.Tiles.Grass, G.Tiles.Grass, G.Tiles.Grass], [G.Tiles.Grass, G.Tiles.Building, G.Tiles.Mountain, G.Tiles.Mountain]])
+```
+From here, we can tell a few things. Firstly, that this is an array with two rows and four columns.
+
+> #### Row and Column Equality
+> While the amount of rows and columns do not have to be equal, the amount of columns in each row must be equal. For example, the following grid would generate an error:
+>
+> | 1 | 1 |
+> |---|---|
+> | 1 |   |
