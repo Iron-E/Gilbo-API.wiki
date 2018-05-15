@@ -65,12 +65,12 @@ NPCs are an easy way to begin to work in Gilbo, seeing as they don't require the
 Vendors in and of themselves don't have all of the code to be a vendor in-game. For that, they need a vendor's inventory (`vendor_collection`— more on that later). However, they contain just enough code to be able to perform their duties given that type of inventory. 
 ```
 class vendor(entity):
-    def __init__(self, name, location, x, y, inv, coin):
+    def __init__(self, name, location, x, y, inv):
         super().__init__(name, location, x, y)
         self.entity_dict['inventory'] = inv
         self.entity_dict['currency'] = coin
 ``` 
-`vendor(entity)` contains two new objects which will be present for all other entities: an inventory (see [Section 4](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Inventories)) and money (noted here as "coin", and then "currency"). Coin is used to exchange goods (more on that in [Section 5](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Items)).
+`vendor(entity)` contains two new objects which will be present for all other entities: an inventory (see [Section 4](https://github.com/ajzett/Gilbo-API/wiki/Types-of-Inventories)) and money (noted here as "coin", and then "currency").
 
 `vendor(entity)` has one property:
 ```
