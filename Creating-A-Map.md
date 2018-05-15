@@ -18,7 +18,7 @@ Additionally, it has one method, `send_data()`, which is what you will use to wr
 
 ### `array_map` Subclass Example
 ```
-class test_matrix_map(G.array_map):
+class test_array_map(G.array_map):
     def __init__(self, name):
         super().__init__(name)
 
@@ -47,3 +47,8 @@ From here, we can tell a few things. Firstly, that this is an array with two row
 > | 1 | 1 |
 > |---|---|
 > | 1 |   |
+
+We can also tell what tiles are where. We can tell (following [x, y]) that on tile [3, 0] there is grass. However, on tile [3, 1] there is a mountain. This will be used to draw the map with the `location_manager`.
+
+As for the method -- `test_array_map.send_data()` -- this is what it does:
+[continue here]
