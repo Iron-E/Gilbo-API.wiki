@@ -1,6 +1,6 @@
 When making a game, managing locations and an entity's position throughout them is one of the more difficult things to do. Gilbo provides a solution to this issue, with the `location_manager` and `array_map` classes.
 
-The `location_manager` is covered in [Section 7](https://github.com/ajzett/Gilbo-API/wiki/Using-the-Location-Manager)
+The `location_manager` is covered in [Section 7](https://github.com/ajzett/Gilbo-API/wiki/Using-the-Location-Manager).
 
 ## The Array Map
 ```
