@@ -39,6 +39,8 @@ python -m pip install -r requirements.txt
 > ```
 > from sys import path
 > path.append('./Gilbo-API/')
+> ```
+Add the following line if you want to use the provided dependencies instead of your own:
+> ```
 > path.append('./Gilbo-API/deps/')
-> import Gilbo as G
 > ```
