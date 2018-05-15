@@ -35,5 +35,5 @@ python -m pip install numpy dill
 > To import Gilbo, just add the project folder as a sub-directory to your project folder, and then put these lines of code to the top of your main project file:
 > ```
 > from sys import path
-> path.append('./Gilbo/')
+> path.append('./Gilbo-API/')
 > ```
