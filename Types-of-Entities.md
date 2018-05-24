@@ -48,7 +48,7 @@ NPC.add_dialogue('give_quest', 'I need your help!')
 That will add a line of dialogue for this NPC called `give_quest`, and when told to say it, the the console will type out "I need your help!".
 
 > #### Multiple Lines of Dialogue
-> You can also pass a list of things to say in a row, and the write() function will still be able to understand it. That way, you can make long paragraphs with spaces in-between without having to define a million lines of dialogue. that looks like this: 
+> You can also pass a list of things to say in a row, and the write() function will still be able to understand it. That way, you can make long paragraphs with spaces in-between without having to define a million lines of dialogue. That looks like this: 
 > ```
 > NPC.add_dialogue('give_quest', ['I need your help!', 'Somebody stole my wallet!'])
 > ```
